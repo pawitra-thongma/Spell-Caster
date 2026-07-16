@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>SpellQuest - Rescue the Princess</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== ฉากเริ่มเกม ===================== -->
+  <div id="scene-start" class="scene scene-start active">
+    <button id="exit-btn" class="icon-btn icon-btn-right" title="ออกจากเกม">⏻</button>
+    <button id="start-btn" class="pixel-btn">START GAME</button>
+  </div>
+
+  <!-- ===================== คัตซีนเปิดเรื่อง ===================== -->
+  <div id="scene-intro" class="scene scene-cutscene">
+    <button class="cutscene-skip" data-skip-target="scene-map">ข้ามฉาก ⏭</button>
+
+    <div class="cutscene-panel active" data-panel="0">
+      <svg class="cutscene-art" viewBox="0 0 400 260">
+        <rect x="0" y="0" width="400" height="260" fill="#8fd3ff"/>
+        <circle cx="340" cy="45" r="26" fill="#fff7cc"/>
+        <path d="M0,200 L60,150 L100,190 L150,140 L200,195 L260,150 L320,200 L400,175 L400,260 L0,260 Z" fill="#3a7d3f"/>
+        <rect x="150" y="120" width="100" height="90" fill="#8b6b4a"/>
+        <polygon points="140,120 200,70 260,120" fill="#7c2d12"/>
+        <rect x="175" y="95" width="26" height="18" fill="#4c1d95"/>
+        <rect x="185" y="150" width="30" height="60" fill="#4c1d95"/>
+        <circle cx="200" cy="175" r="10" fill="#f6c453"/>
+        <circle cx="200" cy="170" r="9" fill="#f4c89a"/>
+        <path d="M190,150 Q200,140 210,150 L210,168 L190,168 Z" fill="#fcd34d"/>
+      </svg>
+      <p class="cutscene-text">ณ อาณาจักรอันสงบสุข เจ้าหญิงใช้ชีวิตอย่างมีความสุขในปราสาทเล็กๆ กลางหุบเขา</p>
+    </div>
+
+    <div class="cutscene-panel" data-panel="1">
+      <svg class="cutscene-art" viewBox="0 0 400 260">
+        <rect x="0" y="0" width="400" height="260" fill="#1a1030"/>
+        <rect x="150" y="120" width="100" height="90" fill="#3a2a55"/>
+        <polygon points="140,120 200,70 260,120" fill="#241a3d"/>
+        <path d="M260,40 C320,20 360,60 350,110 C345,150 300,170 260,150 C300,140 320,110 310,80 C300,55 275,55 260,40 Z" fill="#0f0a1c" opacity="0.92"/>
+        <circle cx="300" cy="75" r="7" fill="#ef4444"/>
+        <circle cx="325" cy="85" r="7" fill="#ef4444"/>
+      </svg>
+      <p class="cutscene-text">แต่แล้ววันหนึ่ง... เงาร้ายของอสูรก็ปรากฏขึ้นเหนือปราสาท!</p>
+    </div>
+
+    <div class="cutscene-panel" data-panel="2">
+      <svg class="cutscene-art" viewBox="0 0 400 260">
+        <rect x="0" y="0" width="400" height="260" fill="#150c28"/>
+        <path d="M150,60 C230,30 290,90 275,150 C265,195 200,220 150,195 C195,180 225,140 210,105 C198,75 165,80 150,60 Z" fill="#241040"/>
+        <circle cx="205" cy="95" r="8" fill="#ef4444"/>
+        <circle cx="235" cy="105" r="8" fill="#ef4444"/>
+        <path d="M180,150 Q195,130 210,150 L205,190 L185,190 Z" fill="#ec4899"/>
+        <circle cx="195" cy="140" r="11" fill="#f4c89a"/>
+        <polygon points="185,128 195,112 205,128" fill="#fcd34d"/>
+      </svg>
+      <p class="cutscene-text">อสูรลักพาตัวเจ้าหญิงหนีหายไปในความมืด!</p>
+    </div>
+
+    <div class="cutscene-panel" data-panel="3">
+      <svg class="cutscene-art" viewBox="0 0 400 260">
+        <rect x="0" y="0" width="400" height="260" fill="#2a1b4a"/>
+        <path d="M200,240 L250,240 L235,110 L165,110 Z" fill="#4c1d95" stroke="#2e1065" stroke-width="4"/>
+        <rect x="185" y="175" width="30" height="14" rx="4" fill="#f6c453"/>
+        <circle cx="200" cy="95" r="26" fill="#f4c89a" stroke="#7c2d12" stroke-width="3"/>
+        <path d="M200,-10 L224,90 L176,90 Z" fill="#6d28d9" stroke="#2e1065" stroke-width="3"/>
+        <ellipse cx="200" cy="90" rx="36" ry="8" fill="#5b21b6" stroke="#2e1065" stroke-width="3"/>
+        <line x1="245" y1="120" x2="258" y2="238" stroke="#7c2d12" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="245" cy="115" r="18" fill="#a855f7" opacity="0.35"/>
+        <circle cx="245" cy="115" r="11" fill="#c084fc" opacity="0.6"/>
+        <circle cx="245" cy="115" r="5" fill="#f6c453"/>
+      </svg>
+      <p class="cutscene-text">นักเวทย์หนุ่มตัดสินใจออกเดินทางผจญภัย เพื่อช่วยเจ้าหญิงกลับคืนมาให้ได้!</p>
+    </div>
+  </div>
+
+  <!-- ===================== ฉากเลือกด่าน (World Map) ===================== -->
+  <div id="scene-map" class="scene scene-map">
+    <div class="map-title-banner">WORLD MAP</div>
+    <div class="stage-path">
+      <button class="stage-node" data-stage="1" data-scene="forest">
+        <span class="stage-shield">1</span>
+      </button>
+      <button class="stage-node" data-stage="2" data-scene="city">
+        <span class="stage-shield">2</span>
+      </button>
+      <button class="stage-node" data-stage="3" data-scene="night">
+        <span class="stage-shield">3</span>
+      </button>
+      <button class="stage-node" data-stage="4" data-scene="desert">
+        <span class="stage-shield">4</span>
+      </button>
+      <button class="stage-node" data-stage="5" data-scene="castle">
+        <span class="stage-shield">5</span>
+      </button>
+    </div>
+    <button id="reset-progress-btn" class="reset-link">รีเซ็ตความคืบหน้า</button>
+  </div>
+
+  <!-- ===================== ด่าน 1 - ป่าและภูเขา ===================== -->
+  <div id="scene-forest" class="scene scene-forest">
+    <div class="scenery forest"></div>
+    <div class="battle-hud">
+      <div class="hearts"></div>
+    </div>
+    <div class="battle-field">
+      <div class="wizard-sprite"><div class="sprite-art"></div></div>
+      <div class="monster-sprite" data-monster="forest">
+        <div class="monster-hp-bar"><div class="monster-hp-fill"></div></div>
+        <div class="sprite-art"></div>
+      </div>
+    </div>
+    <div class="quiz-box">
+      <div class="time-bar"><div class="time-bar-fill"></div></div>
+      <div class="thai-word"></div>
+      <div class="answer-options">
+        <button class="answer-btn"></button>
+        <button class="answer-btn"></button>
+      </div>
+    </div>
+    <div class="stage-clear-overlay">
+      <div class="stage-clear-box">
+        <div class="stage-clear-title">ผ่านด่านสำเร็จ!</div>
+        <button class="pixel-btn back-to-map-btn">กลับแผนที่</button>
+      </div>
+    </div>
+    <div class="stage-fail-overlay">
+      <div class="stage-clear-box">
+        <div class="stage-fail-title">พลังหมด...</div>
+        <button class="pixel-btn back-to-map-btn-fail">กลับแผนที่</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== ด่าน 2 - เมือง/หมู่บ้าน ===================== -->
+  <div id="scene-city" class="scene scene-city">
+    <div class="scenery city"></div>
+    <div class="battle-hud">
+      <div class="hearts"></div>
+    </div>
+    <div class="battle-field">
+      <div class="wizard-sprite"><div class="sprite-art"></div></div>
+      <div class="monster-sprite" data-monster="city">
+        <div class="monster-hp-bar"><div class="monster-hp-fill"></div></div>
+        <div class="sprite-art"></div>
+      </div>
+    </div>
+    <div class="quiz-box">
+      <div class="time-bar"><div class="time-bar-fill"></div></div>
+      <div class="thai-word"></div>
+      <div class="answer-options">
+        <button class="answer-btn"></button>
+        <button class="answer-btn"></button>
+      </div>
+    </div>
+    <div class="stage-clear-overlay">
+      <div class="stage-clear-box">
+        <div class="stage-clear-title">ผ่านด่านสำเร็จ!</div>
+        <button class="pixel-btn back-to-map-btn">กลับแผนที่</button>
+      </div>
+    </div>
+    <div class="stage-fail-overlay">
+      <div class="stage-clear-box">
+        <div class="stage-fail-title">พลังหมด...</div>
+        <button class="pixel-btn back-to-map-btn-fail">กลับแผนที่</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== ด่าน 3 - ป่าผีสิง/กลางคืน ===================== -->
+  <div id="scene-night" class="scene scene-night">
+    <div class="scenery night"></div>
+    <div class="battle-hud">
+      <div class="hearts"></div>
+    </div>
+    <div class="battle-field">
+      <div class="wizard-sprite"><div class="sprite-art"></div></div>
+      <div class="monster-sprite" data-monster="night">
+        <div class="monster-hp-bar"><div class="monster-hp-fill"></div></div>
+        <div class="sprite-art"></div>
+      </div>
+    </div>
+    <div class="quiz-box">
+      <div class="time-bar"><div class="time-bar-fill"></div></div>
+      <div class="thai-word"></div>
+      <div class="answer-options">
+        <button class="answer-btn"></button>
+        <button class="answer-btn"></button>
+      </div>
+    </div>
+    <div class="stage-clear-overlay">
+      <div class="stage-clear-box">
+        <div class="stage-clear-title">ผ่านด่านสำเร็จ!</div>
+        <button class="pixel-btn back-to-map-btn">กลับแผนที่</button>
+      </div>
+    </div>
+    <div class="stage-fail-overlay">
+      <div class="stage-clear-box">
+        <div class="stage-fail-title">พลังหมด...</div>
+        <button class="pixel-btn back-to-map-btn-fail">กลับแผนที่</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== ด่าน 4 - ทะเลทราย ===================== -->
+  <div id="scene-desert" class="scene scene-desert">
+    <div class="scenery desert"></div>
+    <div class="battle-hud">
+      <div class="hearts"></div>
+    </div>
+    <div class="battle-field">
+      <div class="wizard-sprite"><div class="sprite-art"></div></div>
+      <div class="monster-sprite" data-monster="desert">
+        <div class="monster-hp-bar"><div class="monster-hp-fill"></div></div>
+        <div class="sprite-art"></div>
+      </div>
+    </div>
+    <div class="quiz-box">
+      <div class="time-bar"><div class="time-bar-fill"></div></div>
+      <div class="thai-word"></div>
+      <div class="answer-options">
+        <button class="answer-btn"></button>
+        <button class="answer-btn"></button>
+      </div>
+    </div>
+    <div class="stage-clear-overlay">
+      <div class="stage-clear-box">
+        <div class="stage-clear-title">ผ่านด่านสำเร็จ!</div>
+        <button class="pixel-btn back-to-map-btn">กลับแผนที่</button>
+      </div>
+    </div>
+    <div class="stage-fail-overlay">
+      <div class="stage-clear-box">
+        <div class="stage-fail-title">พลังหมด...</div>
+        <button class="pixel-btn back-to-map-btn-fail">กลับแผนที่</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== ด่าน 5 - ปราสาท (ด่านสุดท้าย) ===================== -->
+  <div id="scene-castle" class="scene scene-castle">
+    <div class="scenery castle"></div>
+    <div class="battle-hud">
+      <div class="hearts"></div>
+    </div>
+    <div class="battle-field">
+      <div class="wizard-sprite"><div class="sprite-art"></div></div>
+      <div class="monster-sprite" data-monster="castle">
+        <div class="monster-hp-bar"><div class="monster-hp-fill"></div></div>
+        <div class="sprite-art"></div>
+      </div>
+    </div>
+    <div class="quiz-box">
+      <div class="time-bar"><div class="time-bar-fill"></div></div>
+      <div class="thai-word"></div>
+      <div class="answer-options">
+        <button class="answer-btn"></button>
+        <button class="answer-btn"></button>
+      </div>
+    </div>
+    <div class="stage-clear-overlay">
+      <div class="stage-clear-box">
+        <div class="stage-clear-title">ผ่านด่านสำเร็จ!</div>
+        <button class="pixel-btn back-to-map-btn">กลับแผนที่</button>
+      </div>
+    </div>
+    <div class="stage-fail-overlay">
+      <div class="stage-clear-box">
+        <div class="stage-fail-title">พลังหมด...</div>
+        <button class="pixel-btn back-to-map-btn-fail">กลับแผนที่</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== คัตซีนจบเรื่อง ===================== -->
+  <div id="scene-outro" class="scene scene-cutscene">
+    <button class="cutscene-skip" data-skip-target="scene-start">ข้ามฉาก ⏭</button>
+
+    <div class="cutscene-panel active" data-panel="0">
+      <svg class="cutscene-art" viewBox="0 0 400 260">
+        <rect x="0" y="0" width="400" height="260" fill="#1a1030"/>
+        <path d="M120,60 C220,20 300,90 280,160 C265,215 180,240 120,205 C185,190 225,140 205,100 C188,68 145,80 120,60 Z" fill="#3b1650" opacity="0.5"/>
+        <path d="M200,240 L250,240 L235,110 L165,110 Z" fill="#4c1d95" stroke="#2e1065" stroke-width="4"/>
+        <circle cx="200" cy="95" r="26" fill="#f4c89a" stroke="#7c2d12" stroke-width="3"/>
+        <path d="M200,-10 L224,90 L176,90 Z" fill="#6d28d9" stroke="#2e1065" stroke-width="3"/>
+        <line x1="245" y1="120" x2="258" y2="238" stroke="#7c2d12" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="245" cy="115" r="14" fill="#f6c453"/>
+      </svg>
+      <p class="cutscene-text">ในที่สุด นักเวทย์ก็ปราบอสูรตนสุดท้ายและพบเจ้าหญิงในห้องใต้ดินของปราสาท</p>
+    </div>
+
+    <div class="cutscene-panel" data-panel="1">
+      <svg class="cutscene-art" viewBox="0 0 400 260">
+        <rect x="0" y="0" width="400" height="260" fill="#2a1b4a"/>
+        <path d="M170,240 L210,240 L198,120 L142,120 Z" fill="#4c1d95" stroke="#2e1065" stroke-width="3"/>
+        <circle cx="170" cy="105" r="22" fill="#f4c89a" stroke="#7c2d12" stroke-width="3"/>
+        <path d="M170,10 L190,100 L150,100 Z" fill="#6d28d9" stroke="#2e1065" stroke-width="3"/>
+        <path d="M255,240 L290,240 L280,130 L235,130 Z" fill="#ec4899" stroke="#831843" stroke-width="3"/>
+        <circle cx="257" cy="115" r="19" fill="#f4c89a" stroke="#7c2d12" stroke-width="3"/>
+        <polygon points="245,102 257,86 269,102" fill="#fcd34d"/>
+        <text x="200" y="55" font-size="30" text-anchor="middle" fill="#f472b6">♥ ♥ ♥</text>
+      </svg>
+      <p class="cutscene-text">เจ้าหญิงยิ้มด้วยความปลาบปลื้ม และกล่าวขอบคุณนักเวทย์ผู้กล้าหาญ</p>
+    </div>
+
+    <div class="cutscene-panel" data-panel="2">
+      <svg class="cutscene-art" viewBox="0 0 400 260">
+        <rect x="0" y="0" width="400" height="260" fill="#8fd3ff"/>
+        <circle cx="330" cy="50" r="26" fill="#fff7cc"/>
+        <path d="M0,205 L400,205 L400,260 L0,260 Z" fill="#3a7d3f"/>
+        <rect x="150" y="140" width="100" height="65" fill="#8b6b4a"/>
+        <polygon points="140,140 200,95 260,140" fill="#7c2d12"/>
+        <path d="M95,240 L125,240 L118,170 L82,170 Z" fill="#4c1d95"/>
+        <circle cx="100" cy="160" r="14" fill="#f4c89a"/>
+        <path d="M100,140 L114,158 L86,158 Z" fill="#6d28d9"/>
+        <path d="M160,240 L190,240 L182,175 L148,175 Z" fill="#ec4899"/>
+        <circle cx="165" cy="165" r="13" fill="#f4c89a"/>
+      </svg>
+      <p class="cutscene-text">ทั้งสองเดินทางกลับสู่อาณาจักรด้วยกัน ท่ามกลางแสงแดดอันอบอุ่น</p>
+    </div>
+
+    <div class="cutscene-panel cutscene-final" data-panel="3">
+      <svg class="cutscene-art" viewBox="0 0 400 260">
+        <rect x="0" y="0" width="400" height="260" fill="#0a0e1a"/>
+        <text x="200" y="120" font-size="34" text-anchor="middle" fill="#f6c453" font-weight="700">THE END</text>
+        <text x="200" y="160" font-size="16" text-anchor="middle" fill="#fff">ขอบคุณที่เล่น SpellQuest!</text>
+      </svg>
+      <button id="outro-restart-btn" class="pixel-btn pixel-btn-small">กลับหน้าหลัก</button>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
